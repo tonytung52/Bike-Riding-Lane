@@ -1,0 +1,217 @@
+# Bike-Riding-Lane
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>淡江大橋跨河騎行誌 - 車友專屬懶人包</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;500;700&display=swap');
+        body { font-family: 'Noto Sans TC', sans-serif; scroll-behavior: smooth; }
+        
+        .hero-gradient {
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1496115965489-21be7e6e59a0?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .tab-active { @apply bg-white text-blue-600 shadow-sm; }
+        .content-panel { display: none; }
+        .content-panel.active { display: block; animation: slideUp 0.4s ease-out; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <!-- 封面區 -->
+    <header class="hero-gradient h-[60vh] flex items-center justify-center text-white relative">
+        <div class="text-center">
+            <h1 class="text-4xl md:text-6xl font-bold tracking-tight mb-4 drop-shadow-md">淡江大橋・跨河騎行</h1>
+            <p class="text-lg md:text-xl font-light opacity-90">最完美的兩鐵與 4+2 路線導覽</p>
+        </div>
+        <div class="absolute bottom-10 animate-bounce">
+            <i class="fas fa-mouse text-2xl"></i>
+        </div>
+    </header>
+
+    <!-- 互動主導覽 -->
+    <nav class="glass-nav sticky top-0 z-50 border-b border-gray-200">
+        <div class="max-w-4xl mx-auto flex">
+            <button onclick="switchSide('tamsui')" id="btn-tamsui" class="flex-1 py-5 text-lg font-bold transition-all border-b-4 border-blue-500 text-blue-600 bg-blue-50">
+                <i class="fas fa-anchor mr-2"></i>淡水端
+            </button>
+            <button onclick="switchSide('bali')" id="btn-bali" class="flex-1 py-5 text-lg font-bold transition-all border-b-4 border-transparent text-gray-500 hover:text-gray-700">
+                <i class="fas fa-bicycle mr-2"></i>八里端
+            </button>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto px-4 py-12">
+        
+        <!-- ================= 淡水端內容 ================= -->
+        <div id="side-tamsui" class="side-content">
+            <div class="grid md:grid-cols-2 gap-10 items-center mb-16">
+                <div>
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6"><span class="text-blue-600">金色水岸</span> 路線安排</h2>
+                    <p class="text-gray-600 leading-relaxed text-lg mb-4">
+                        淡水端銜接著名的金色水岸自行車道，下橋後向南可前往淡水老街，向北則可直達漁人碼頭。路面寬闊平整，是非常成熟的休閒路線。
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center text-gray-700"><i class="fas fa-map-marked-alt text-blue-500 w-8"></i> <span>熱門點：沙崙海水浴場、漁人碼頭</span></div>
+                        <div class="flex items-center text-gray-700"><i class="fas fa-road text-blue-500 w-8"></i> <span>路況：全線鋪設瀝青或地磚，坡度極緩</span></div>
+                    </div>
+                </div>
+                <div class="rounded-3xl overflow-hidden shadow-2xl">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Tamsui_Lover%27s_Bridge_20150614.jpg/800px-Tamsui_Lover%27s_Bridge_20150614.jpg" alt="淡水漁人碼頭">
+                </div>
+            </div>
+
+            <!-- 淡水互動資訊卡 -->
+            <div class="bg-white rounded-3xl shadow-lg p-2 md:p-4">
+                <div class="flex bg-gray-100 rounded-2xl mb-6">
+                    <button onclick="toggleInfo('tamsui', 'spot')" id="tab-t-spot" class="flex-1 py-3 rounded-xl font-bold transition-all tab-active">必訪景點</button>
+                    <button onclick="toggleInfo('tamsui', 'food')" id="tab-t-food" class="flex-1 py-3 rounded-xl font-bold transition-all text-gray-500">美食補給</button>
+                    <button onclick="toggleInfo('tamsui', 'park')" id="tab-t-park" class="flex-1 py-3 rounded-xl font-bold transition-all text-gray-500">停車資訊</button>
+                </div>
+                <div class="px-6 py-4">
+                    <div id="info-t-spot" class="content-panel active">
+                        <ul class="space-y-3 text-gray-600">
+                            <li><b class="text-gray-800">● 漁人碼頭情人橋：</b> 欣賞絕美夕陽的最佳位置。</li>
+                            <li><b class="text-gray-800">● 沙崙文創園區：</b> 適合稍作休息，環境安靜優雅。</li>
+                            <li><b class="text-gray-800">● 滬尾藝文休閒園區：</b> 結合草坪與商場的質感休憩點。</li>
+                        </ul>
+                    </div>
+                    <div id="info-t-food" class="content-panel">
+                        <ul class="space-y-3 text-gray-600">
+                            <li><b class="text-gray-800">● 淡水老街阿給：</b> 傳統必吃，體力補給首選。</li>
+                            <li><b class="text-gray-800">● 景觀咖啡廳：</b> 漁人碼頭沿岸有許多單車友善的露天咖啡座位。</li>
+                        </ul>
+                    </div>
+                    <div id="info-t-park" class="content-panel">
+                        <ul class="space-y-3 text-gray-600">
+                            <li><b class="text-gray-800">● 漁人碼頭收費停車場：</b> 空間最大，且可直接銜接單車道。</li>
+                            <li><b class="text-gray-800">● 沙崙路公有停車格：</b> 適合想避開人潮、直接上橋的車友。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= 八里端內容 (預設隱藏) ================= -->
+        <div id="side-bali" class="side-content hidden">
+            <div class="grid md:grid-cols-2 gap-10 items-center mb-16">
+                <div class="rounded-3xl overflow-hidden shadow-2xl order-2 md:order-1">
+                    <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80" alt="八里左岸">
+                </div>
+                <div class="order-1 md:order-2">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6"><span class="text-emerald-600">左岸綠廊</span> 路線安排</h2>
+                    <p class="text-gray-600 leading-relaxed text-lg mb-4">
+                        八里端以自然生態與博物館人文著稱。下橋後往南可前往八里渡船頭，往北則是開闊的十三行文化公園與濕地保護區，視野極佳。
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center text-gray-700"><i class="fas fa-seedling text-emerald-500 w-8"></i> <span>熱門點：十三行博物館、挖子尾濕地</span></div>
+                        <div class="flex items-center text-gray-700"><i class="fas fa-camera text-emerald-500 w-8"></i> <span>特色：適合公路車訓練，路面長度延展性佳</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 八里互動資訊卡 -->
+            <div class="bg-white rounded-3xl shadow-lg p-2 md:p-4 border-t-4 border-emerald-500">
+                <div class="flex bg-gray-100 rounded-2xl mb-6">
+                    <button onclick="toggleInfo('bali', 'spot')" id="tab-b-spot" class="flex-1 py-3 rounded-xl font-bold transition-all tab-active !text-emerald-600">必訪景點</button>
+                    <button onclick="toggleInfo('bali', 'food')" id="tab-b-food" class="flex-1 py-3 rounded-xl font-bold transition-all text-gray-500">美食補給</button>
+                    <button onclick="toggleInfo('bali', 'park')" id="tab-b-park" class="flex-1 py-3 rounded-xl font-bold transition-all text-gray-500">停車資訊</button>
+                </div>
+                <div class="px-6 py-4">
+                    <div id="info-b-spot" class="content-panel active">
+                        <ul class="space-y-3 text-gray-600">
+                            <li><b class="text-gray-800">● 十三行博物館：</b> 台灣首座考古博物館，建築造型極具特色。</li>
+                            <li><b class="text-gray-800">● 八里婚紗廣場：</b> 設有許多藝術裝置，是拍照打卡熱點。</li>
+                            <li><b class="text-gray-800">● 挖子尾自然保留區：</b> 觀察紅樹林與水鳥生態的好地方。</li>
+                        </ul>
+                    </div>
+                    <div id="info-b-food" class="content-panel">
+                        <ul class="space-y-3 text-gray-600">
+                            <li><b class="text-gray-800">● 渡船頭雙胞胎：</b> 八里在地排隊小吃。</li>
+                            <li><b class="text-gray-800">● 孔雀蛤：</b> 渡船頭老街的經典海味美食。</li>
+                        </ul>
+                    </div>
+                    <div id="info-b-park" class="content-panel">
+                        <ul class="space-y-3 text-gray-600">
+                            <li><b class="text-gray-800">● 文化公園停車場：</b> 位置極多，是 4+2 車友的最佳基地。</li>
+                            <li><b class="text-gray-800">● 十三行博物館停車場：</b> 適合參觀博物館兼騎車的遊客。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-gray-800 text-white py-10 text-center">
+        <p class="opacity-60 text-sm mb-2">淡江大橋完工後將成為連接兩岸的單車天堂</p>
+        <p class="font-bold">Happy Riding! 🚲</p>
+    </footer>
+
+    <script>
+        // 切換淡水/八里主頁面
+        function switchSide(side) {
+            const tamsuiSection = document.getElementById('side-tamsui');
+            const baliSection = document.getElementById('side-bali');
+            const btnTamsui = document.getElementById('btn-tamsui');
+            const btnBali = document.getElementById('btn-bali');
+
+            if (side === 'tamsui') {
+                tamsuiSection.classList.remove('hidden');
+                baliSection.classList.add('hidden');
+                btnTamsui.classList.add('border-blue-500', 'text-blue-600', 'bg-blue-50');
+                btnTamsui.classList.remove('border-transparent', 'text-gray-500');
+                btnBali.classList.remove('border-emerald-500', 'text-emerald-600', 'bg-emerald-50');
+                btnBali.classList.add('border-transparent', 'text-gray-500');
+            } else {
+                baliSection.classList.remove('hidden');
+                tamsuiSection.classList.add('hidden');
+                btnBali.classList.add('border-emerald-500', 'text-emerald-600', 'bg-emerald-50');
+                btnBali.classList.remove('border-transparent', 'text-gray-500');
+                btnTamsui.classList.remove('border-blue-500', 'text-blue-600', 'bg-blue-50');
+                btnTamsui.classList.add('border-transparent', 'text-gray-500');
+            }
+        }
+
+        // 切換內容資訊卡 (景點/美食/停車)
+        function toggleInfo(side, type) {
+            const prefix = side === 'tamsui' ? 't' : 'b';
+            const panels = document.querySelectorAll(`#side-${side} .content-panel`);
+            const tabs = document.querySelectorAll(`#side-${side} button[id^="tab-"]`);
+
+            // 隱藏所有面板
+            panels.forEach(p => p.classList.remove('active'));
+            // 取消所有標籤活性
+            tabs.forEach(t => {
+                t.classList.remove('tab-active', 'shadow-sm', '!text-blue-600', '!text-emerald-600');
+                t.classList.add('text-gray-500');
+            });
+
+            // 顯示目標面板
+            document.getElementById(`info-${prefix}-${type}`).classList.add('active');
+            // 啟用目標標籤
+            const activeTab = document.getElementById(`tab-${prefix}-${type}`);
+            activeTab.classList.add('tab-active', 'shadow-sm');
+            activeTab.classList.remove('text-gray-500');
+            if(side === 'tamsui') activeTab.classList.add('!text-blue-600');
+            else activeTab.classList.add('!text-emerald-600');
+        }
+    </script>
+</body>
+</html>
